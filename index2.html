@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Голосование: Кто круче?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #a0eacb, #7fb2f0);
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    .option {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px;
+      display: inline-block;
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .option:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .results {
+      margin-top: 30px;
+      font-size: 1.2em;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>Кто круче?</h1>
+
+  <div class="option" onclick="vote('croc')">
+    🐊 Крокодил-баскетболист
+  </div>
+
+  <div class="option" onclick="vote('horse')">
+    🐎 Лошадь Пржевальского
+  </div>
+
+  <div class="results">
+    <p>Крокодил-баскетболист: <span id="crocVotes">0</span></p>
+    <p>Лошадь Пржевальского: <span id="horseVotes">0</span></p>
+  </div>
+
+  <button onclick="resetVotes()">Сбросить голоса</button>
+
+  <script>
+    // Загружаем голоса из localStorage
+    let crocVotes = parseInt(localStorage.getItem('crocVotes')) || 0;
+    let horseVotes = parseInt(localStorage.getItem('horseVotes')) || 0;
+
+    function updateDisplay() {
+      document.getElementById('crocVotes').textContent = crocVotes;
+      document.getElementById('horseVotes').textContent = horseVotes;
+    }
+
+    function vote(option) {
+      if (option === 'croc') crocVotes++;
+      else if (option === 'horse') horseVotes++;
+
+      localStorage.setItem('crocVotes', crocVotes);
+      localStorage.setItem('horseVotes', horseVotes);
+      updateDisplay();
+    }
+
+    function resetVotes() {
+      crocVotes = 0;
+      horseVotes = 0;
+      localStorage.setItem('crocVotes', 0);
+      localStorage.setItem('horseVotes', 0);
+      updateDisplay();
+    }
+
+    // Обновляем при загрузке
+    updateDisplay();
+  </script>
+<footer style="text-align:center; margin-top: 1.5rem; font-size: 0.9rem; color:#555;">
+  🌐 Ссылка на сайт:
+  <a href="https://asasssssssasss" target="_blank">asasssssssasss</a>
+</footer>
+</html>
